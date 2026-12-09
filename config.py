@@ -2,7 +2,7 @@ import os
 
 API_ID = int(os.environ.get("API_ID", "18946488"))
 API_HASH = os.environ.get("API_HASH", "c163d4e28e63196c3806cf3b9b2885de")
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "7324011240:AAEK55R8LZHXuEI4r4-hT_yEAX2j73Oi3qU")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "7707522221:AAHOF0tTZOYa9Ctg7QflLtZLvcI4-YvnfZg")
 MONGO_URI = os.environ.get("MONGO_URI", "mongodb+srv://Kdramast:Kdramast@cluster0.uhf52.mongodb.net/?retryWrites=true&w=majority")
 DB_NAME = os.environ.get("DB_NAME", "autoforward_db")
 ADMIN_IDS = [
