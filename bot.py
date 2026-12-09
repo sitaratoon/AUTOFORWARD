@@ -1,9 +1,11 @@
 import asyncio
 import logging
 from aiohttp import web
-from pyrogram import Client
+from pyrogram import Client, filters
+from pyrogram.types import Message
 
 from config import API_HASH, API_ID, BOT_TOKEN, PORT
+from utils import sc, start_keyboard
 
 logging.basicConfig(
     level=logging.INFO,
@@ -35,6 +37,16 @@ async def main():
         bot_token=BOT_TOKEN,
         plugins=dict(root="plugins"),
     )
+
+    @app.on_message(filters.command("start") & filters.private)
+    async def fallback_start(_, message: Message):
+        logger.info("Fallback /start received from %s", message.from_user.id if message.from_user else None)
+        text = (
+            f"**{sc('auto forward bot active')}**\n\n"
+            f"{sc('select an option below to manage channel mappings')}:"
+        )
+        await message.reply_text(text, reply_markup=start_keyboard())
+
     await start_health_server()
     await app.start()
     logger.info("Auto Forward Bot started with plugins")
