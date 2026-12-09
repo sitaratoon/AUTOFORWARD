@@ -1,5 +1,5 @@
 from pyrogram import Client, filters
-from pyrogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
+from pyrogram.types import CallbackQuery, Message
 
 from utils import (
     USER_STATES,
@@ -11,7 +11,7 @@ from utils import (
 )
 
 
-@Client.on_message(filters.command("start") & filters.private)
+@Client.on_message(filters.command("start", prefixes="/") & filters.private)
 async def start_cmd(_, message: Message):
     uid = message.from_user.id if message.from_user else None
     if not is_authorized(uid):
@@ -27,7 +27,7 @@ async def start_cmd(_, message: Message):
     await message.reply_text(text, reply_markup=start_keyboard())
 
 
-@Client.on_message(filters.command("cancel") & filters.private)
+@Client.on_message(filters.command("cancel", prefixes="/") & filters.private)
 async def cancel_cmd(_, message: Message):
     uid = message.from_user.id if message.from_user else 0
     if uid in USER_STATES:
