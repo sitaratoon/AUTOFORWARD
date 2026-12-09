@@ -12,25 +12,6 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def ensure_event_loop():
-    try:
-        asyncio.get_running_loop()
-    except RuntimeError:
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-
-
-ensure_event_loop()
-
-app = Client(
-    "auto_forward_bot",
-    api_id=API_ID,
-    api_hash=API_HASH,
-    bot_token=BOT_TOKEN,
-    plugins=dict(root="plugins"),
-)
-
-
 async def start_health_server():
     async def healthcheck(_request):
         return web.Response(text="OK")
@@ -47,6 +28,13 @@ async def start_health_server():
 
 
 async def main():
+    app = Client(
+        "auto_forward_bot",
+        api_id=int(API_ID),
+        api_hash=API_HASH,
+        bot_token=BOT_TOKEN,
+        plugins=dict(root="plugins"),
+    )
     await start_health_server()
     await app.start()
     logger.info("Auto Forward Bot started with plugins")
