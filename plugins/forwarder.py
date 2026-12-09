@@ -18,14 +18,14 @@ async def auto_forward_channel_post(_, message: Message):
 
     for target_id in targets:
         try:
-            await message.forward(chat_id=target_id)
+            await message.copy(chat_id=target_id)
             await asyncio.sleep(0.3)
         except FloodWait as e:
             logger.warning("FloodWait %s seconds for target %s", e.value, target_id)
             await asyncio.sleep(e.value + 1)
             try:
-                await message.forward(chat_id=target_id)
+                await message.copy(chat_id=target_id)
             except RPCError as retry_err:
                 logger.error("Retry failed for %s: %s", target_id, retry_err)
         except RPCError as err:
-            logger.error("Failed to forward from %s to %s: %s", source_id, target_id, err)
+            logger.error("Failed to copy from %s to %s: %s", source_id, target_id, err)
